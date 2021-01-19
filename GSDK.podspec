@@ -16,7 +16,7 @@ Pod::Spec.new do |spec|
   #
 
   spec.name         = "GSDK"
-  spec.version      = "0.0.2"
+  spec.version      = "0.0.1"
   spec.summary      = "A short description of GSDK."
 
   # This description is used to generate tags and improve search results.
@@ -118,7 +118,7 @@ Pod::Spec.new do |spec|
   #
 
   #spec.framework  = "libGSDK"
-   spec.vendored_frameworks = 'GSDK.a'
+   spec. vendored_libraries = 'GSDK.a'
    spec.frameworks = 'UIKit','Foundation'
   # spec.frameworks = "SomeFramework", "AnotherFramework"
 
