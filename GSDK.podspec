@@ -118,7 +118,7 @@ Pod::Spec.new do |spec|
   #
 
   #spec.framework  = "libGSDK"
-   spec. vendored_libraries = 'GSDK.a'
+   spec.vendored_frameworks = 'GSDK.framework'
    spec.frameworks = 'UIKit','Foundation'
   # spec.frameworks = "SomeFramework", "AnotherFramework"
 
