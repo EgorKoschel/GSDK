@@ -1,15 +1,15 @@
 //
 //  CPCLCommand.h
-//  GSDK
+//  GPSDKDemo
 //
-//  Created by max on 2020/11/02.
-//  Copyright © 2020 Handset. All rights reserved.
+//  Created by max on 2020/7/22.
+//  Copyright © 2020 max. All rights reserved.
 //
 
 #import <Foundation/Foundation.h>
 #import <UIKit/UIKit.h>
 
-//字体枚举
+// 字体枚举TEXT 1 0 0 10 BOLD FONT
 typedef enum {
     FONT_00 = 0,
     FONT_01 = 1,
@@ -35,16 +35,16 @@ typedef enum {
     FONT_048_00 = 48,
     FONT_048_01 = 48,
     FONT_055 = 55,
-    FONT_028 = 58, // 新增28*28中文字体，仅对个别定制化机型有效
+    FONT_028 = 58, // 新增28*28中文字体
 }TEXTFONT;
 
-//打印图片方式枚举
+// 打印图片方式枚举
 typedef NS_ENUM (NSUInteger,GRAPHICS){
     EXPANDED = 0,//横向打印扩展图形
     COMPRESSED = 1,//横向打印压缩图形
 };
 
-//条码种类枚举
+// 条码种类枚举
 typedef NS_ENUM (NSUInteger,CPCLBARCODETYPE) {
     Code128=1,
     Upc_A = 2,
@@ -56,7 +56,7 @@ typedef NS_ENUM (NSUInteger,CPCLBARCODETYPE) {
     Codebar = 8,
 };
 
-//速度枚举
+// 速度枚举
 typedef enum {
     SPEED00 = 0,
     SPEED01 = 1,
@@ -66,23 +66,23 @@ typedef enum {
     SPEED05 = 5,
 }CPCLSPEED;
 
-//字段的对齐方式枚举
+// 字段的对齐方式枚举
 typedef NS_ENUM (NSUInteger,ALIGNMENT) {
     CENTER = 0,
     LEFT = 1,
     RIGHT = 2,
 };
 
-//字体指令枚举
+// 字体指令枚举
 typedef NS_ENUM (NSUInteger,TEXTCOMMAND) {
     T = 0,    // 横向打印文本。
     VT = 1,   // 逆时针旋转 90 度，纵向打印文本。
     T90 = 2,  // 同上
-    T180 = 3, // 逆时针旋转 80 度，反转打印文本。
+    T180 = 3, // 逆时针旋转 180 度，反转打印文本。
     T270 = 4, // 逆时针旋转 270 度，纵向打印文本。
 };
 
-//宽窄比枚举
+// 宽窄比枚举
 typedef enum {
     Point0 = 0,//1.5:1
     Point1 = 1,//2.0:1
@@ -102,7 +102,7 @@ typedef enum {
     Point30 = 30,//3.0:1
 }BARCODERATIO;//宽窄比
 
-//横向或纵向打印枚举
+// 横向或纵向打印枚举
 typedef NS_ENUM (NSUInteger,COMMAND){
     BARCODE = 0,
     VBARCODE = 1,
@@ -142,6 +142,26 @@ typedef NS_ENUM (NSUInteger,COMMAND){
 -(void)addText:(TEXTCOMMAND)type withFont:(TEXTFONT)font withXstart:(int)x withYstart:(int)y withContent:(NSString*)text;
 
 /**
+ * 方法说明：在标签上添加多行文本，以"\n"标示换行
+ * @param font 字体类型
+ * @param x 横向起始位置
+ * @param y 纵向起始位置
+ * @param text 打印的文本
+*/
+-(void)addMultiLineWithFont:(TEXTFONT)font withXstart:(int)x withYstart:(int)y withContent:(NSString*)text;
+
+/**
+ * 方法说明：在标签上添加多行文本，根据文本宽高自动换行
+ * @param font 字体类型
+ * @param x 横向起始位置
+ * @param y 纵向起始位置
+ * @param width 文本宽度
+ * @param fixHeight 高度约束，默认为0，自动计算当前高度，若手动输入高度，则高度不够，后面字符将不被显示
+ * @param text 打印的文本
+*/
+-(void)addCustomMultiLineTextWithFont:(TEXTFONT)font withXstart:(int)x withYstart:(int)y withRowWidth:(int)width withFixHeight:(int)fixHeight withContent:(NSString*)text;
+
+/**
  * 方法说明：在标签上添加反色文本
  * @param type 指令
  * @param font 字体类型
@@ -152,10 +172,33 @@ typedef NS_ENUM (NSUInteger,COMMAND){
 -(void)addReverseText:(TEXTCOMMAND)type withFont:(TEXTFONT)font withXstart:(int)x withYstart:(int)y withContent:(NSString*)text;
 
 /**
+ * 方法说明：在标签上添加多行反色文本，以‘\n’标示换行
+ * @param font 字体类型
+ * @param x 横向起始位置
+ * @param y 纵向起始位置
+ * @param text 打印的文本
+*/
+-(void)addMultiLineReverseTextWithFont:(TEXTFONT)font withXstart:(int)x withYstart:(int)y withContent:(NSString*)text;
+
+
+/**
+ * 方法说明：在标签上添加多行反色文本，根据文本宽高自动换行
+ * @param font 字体类型
+ * @param x 横向起始位置
+ * @param y 纵向起始位置
+ * @param width 文本宽度
+ * @param fixHeight 高度约束，默认为0，自动计算当前高度，若手动输入高度，则高度不够，后面字符将不被显示
+ * @param text 打印的文本
+*/
+-(void)addCustomMultiLineReverseTextWithFont:(TEXTFONT)font withXstart:(int)x withYstart:(int)y withRowWidth:(int)width withFixHeight:(int)fixHeight withContent:(NSString*)text;
+
+
+/**
  * 方法说明：字体加粗：命令在设定后保持有效。这意味着要打印的下一部分标签内容将使用最 近设置的加粗指令值。要取消加粗请发送  setBold:0
  * @param isBold 是否加粗字体
 */
 - (void)setBold:(BOOL)isBold;
+
 
 /**
  * 方法说明：将字体放大指定的放大倍数
