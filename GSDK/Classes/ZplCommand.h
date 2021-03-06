@@ -9,6 +9,16 @@
 #import <Foundation/Foundation.h>
 #import "ZplConfig.h"
 #import <UIKit/UIKit.h>
+
+// 打印图片方式枚举
+typedef NS_ENUM (NSUInteger,ZPLPAPERTYPE){
+    PAPER_N = 0,//连续纸张
+    PAPER_Y = 2,//非连续间隙纸张
+    PAPER_W = 3,//非连续间隙纸张
+    PAPER_M = 4,//非连续黑标纸张
+    PAPER_A = 5//自动选择
+};
+
 @interface ZplCommand : NSObject
 
 /**
@@ -33,7 +43,7 @@
  * @param pauseCut 多少张后暂停，默认0(不暂停)
  * @param isPause 默认值YES，如果参数设定为 YES，打印机打印不会有暂停操作，如果设定为 NO，打印机每打印一组标签就会暂停，直到用户按下 FEED
  */
--(void)addPrintNum:(int) m copy:(int) n pauseCut:(int) pauseCut isPause:(BOOL) isPause;
+-(void) addPrintNum:(int) m copy:(int) n pauseCut:(int) pauseCut isPause:(BOOL) isPause;
 
 
 /**
@@ -73,10 +83,59 @@
 -(void) addMirror:(BOOL) isMirror;
 
 /**
- * 方法说明：倒置打印标签
+ * 方法说明：设置打印方向
  * @param isInvert  方向指令将整体的标签内容转过 180 度
  */
 -(void) addInvertOrientation:(BOOL) isInvert;
+
+/**
+ * 方法说明：清除上张标签内容
+ */
+-(void) addCls:(BOOL)isCls;
+
+/**
+ * 方法说明：设置纸张类型，该指令决定打印机使用何种纸张打印并且设置黑标的打印起始偏移
+ * @param type  使用的纸张类型，必须设置值否则指令无效
+ *  @param offset  黑标起始偏移：缺省值：0(在 type=PAPER_M时才有效)，其他值：-120 到 283
+ */
+-(void) setPaperType:(ZPLPAPERTYPE) type withBLineStartOffset:(int)offset;
+
+/**
+ * 方法说明：选择使用的介质类型。
+ * @param m 选择使用的介质类型：缺省值：必须设置值否则指令无效，其他值：D = 热敏模式，T = 热转模式
+*/
+- (void) setMediaType:(NSString *)m;
+
+
+/**
+ * 方法说明：打印模式：该指令决定打印机在打印一批标签后的操作
+ * @param m 选择模式：缺省值：T(撕纸模式) 其他值：P,R,A,C,D,F,L,U,K,V,S(无动作模式)
+ * 注释： 调整的打印模式仅有两种，除撕纸外其余全部都为无操作。
+*/
+- (void) addPrintMode:(NSString *)m;
+
+
+/**
+ * 方法说明：标签上下偏移：该指令可以使标签内容根据自己需要上下偏移。负值把内容向标签上沿移动，正值把内容远离上沿方向移动。
+ * @param m 下移值：缺省值：必须指定值，其他值：-120 到 120
+*/
+- (void) addTopOffset:(int) m;
+/**
+ * 方法说明：撕离位置调整：该指令让用户自行调整打印耗材打印完成后的停止位置，方便用户撕开或者切断。
+ * @param m 停止位置： 默认值：上次设置的值，其他值：-120 到 120
+ *  如果没有参数或者参数有误，指令被忽略
+*/
+- (void) adjustTearOffPosition:(int) m;
+
+/**
+ * 方法说明：指令在标签格式中印有打印段的内容黑白反色。它允许一个段由白变黑或由黑变白。当打印一个段，如果打印点是黑的，它变白；如果点是白的，它变黑
+ * @param isReverse 反相打印： 缺省值：N=不反相打印标签，其他值：Y=是，开机初始值＝N （如无参数指令跳过）
+ *  注意
+ *   1. 指令将保留到下一个该指令值转换或打印机关机
+ *   2. 该指令必须跟画框方法 addGraphicBoxX： 一起使用，由画框的宽高来决定反色区域
+ *   3. 仅仅在这指令后的段被影响。
+*/
+- (void) addReversePrint:(BOOL) isReverse;
 
 /**
  * 方法说明:在标签上绘制文字
