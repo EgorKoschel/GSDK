@@ -130,6 +130,19 @@ typedef NS_ENUM (NSUInteger,COMMAND){
  */
 -(NSData*)getCommand;
 
+/**
+ * 方法说明：在标签上添加水印文本（2021-07-23新增）
+ * @param type 指令
+ * @param font 字体类型
+ * @param x 横向起始位置
+ * @param y 纵向起始位置
+ * @param text 打印的文本
+ * @param bold 是否加粗
+ * @param w 宽度放大倍数，有效放大倍数为 1 到 16
+ * @param h 高度放大倍数，有效放大倍数为 1 到 16
+*/
+-(void)drawWatermarks:(TEXTCOMMAND)type withFont:(TEXTFONT)font withXstart:(int)x withYstart:(int)y withContent:(NSString*)text withBold:(BOOL)bold withWidthScale:(int)w withHeightScale:(int)h;
+
 
 /**
  * 方法说明：在标签上添加文本
